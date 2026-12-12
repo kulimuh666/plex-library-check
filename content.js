@@ -39,7 +39,7 @@
         .muted { color:#77808f; font-size:12px; }
       </style>
       <div class="ov" id="ov">
-        <div class="hd"><b>Plex Library Check</b><span class="muted">1.1.7</span><span class="sp"></span><button id="x" title="Schließen" type="button">✕</button></div>
+        <div class="hd"><b>Plex Library Check</b><span class="muted">1.1.8</span><span class="sp"></span><button id="x" title="Schließen" type="button">✕</button></div>
         <div class="bd" id="bd"></div>
       </div>`;
     const btn = shadow.getElementById("x");
