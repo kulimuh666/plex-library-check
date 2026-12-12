@@ -1,0 +1,3 @@
+*.xpi
+popup.html
+.web-ext-artifacts/

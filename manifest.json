@@ -1,0 +1,49 @@
+{
+  "manifest_version": 2,
+  "name": "Plex Library Check",
+  "version": "1.1.7",
+  "description": "Markierten Text in der eigenen Plex-Bibliothek pruefen. Quellcode: https://github.com/kulimuh666/plex-library-check",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "plex-library-check@local",
+      "strict_min_version": "78.0"
+    }
+  },
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "tabs",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_action": {
+    "default_title": "Plex Library Check - Einstellungen"
+  },
+  "icons": {
+    "48": "icon48.png",
+    "96": "icon96.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}

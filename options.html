@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Plex Library Check – Einstellungen</title>
+<style>
+ body { font: 14px system-ui, sans-serif; margin: 24px; max-width: 560px; background:#fafafa; color:#222; }
+ h1 { font-size: 18px; }
+ .card { background:#fff; border:1px solid #ddd; border-radius:10px; padding:16px; margin-top:14px; }
+ .card h2 { font-size:15px; margin:0 0 10px; }
+ label { display:block; margin-top:10px; font-weight:600; }
+ input { width:100%; padding:8px; margin-top:4px; box-sizing:border-box; border:1px solid #bbb; border-radius:6px; }
+ button { margin-top:12px; padding:8px 18px; border:none; border-radius:6px; background:#e5a00d; color:#fff; font-weight:600; cursor:pointer; }
+ button.sec { background:#555; }
+ #status, #loginStatus { margin-top:10px; white-space:pre-line; }
+ .ok { color:#2e7d32; } .err { color:#c62828; } .info { color:#1565c0; }
+ .hint { color:#666; font-size:12px; margin-top:4px; }
+ code { background:#eee; padding:1px 4px; border-radius:4px; }
+ .pinbox { font-size:28px; letter-spacing:6px; font-weight:700; text-align:center; padding:10px; background:#fff8e1; border-radius:8px; margin:10px 0; }
+ .row { display:flex; gap:8px; align-items:center; }
+ .row input { flex:1; }
+</style></head>
+<body>
+<h1>Plex Library Check</h1>
+
+<div class="card">
+  <h2>1. Plex-Server</h2>
+  <label>Adresse
+    <input id="server" placeholder="http://192.168.1.10:32400">
+  </label>
+  <div class="hint">IP + Port deines Plex Media Server, z. B. <code>http://192.168.1.10:32400</code></div>
+  <button id="saveServer" class="sec">Adresse speichern</button>
+  <div id="status"></div>
+</div>
+
+<div class="card">
+  <h2>2. Anmeldung</h2>
+  <div id="loggedIn" style="display:none" class="ok">✓ Angemeldet</div>
+  <button id="loginBtn">Mit Plex anmelden</button>
+  <div id="loginStatus"></div>
+  <div id="pinArea" style="display:none">
+    <div class="pinbox" id="pinCode"></div>
+    <div class="hint">Den 4-stelligen Code oben auf <b>plex.tv/link</b> eingeben (Seite öffnet automatisch). Die Anmeldung wird danach automatisch erkannt.</div>
+    <div class="row">
+      <button id="pollBtn">Prüfen</button>
+      <button id="autoBtn" class="sec">Automatisch (app.plex.tv-Tab)</button>
+    </div>
+  </div>
+  <details style="margin-top:10px">
+    <summary class="hint">Manuell (Token known?)</summary>
+    <label>X-Plex-Token <input id="token" type="password"></label>
+    <button id="saveToken" class="sec">Token speichern</button>
+  </details>
+</div>
+<p class="hint">Quellcode: <a href="https://github.com/kulimuh666/plex-library-check">github.com/kulimuh666/plex-library-check</a></p>
+
+<script src="options.js"></script>
+</body></html>
